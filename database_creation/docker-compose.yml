@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15            
+    container_name: pg_movies
+    restart: always
+    environment:
+      POSTGRES_USER: github_project_2_db
+      POSTGRES_PASSWORD: github_project_2_db
+      POSTGRES_DB: top250_imdbmovies
+    ports:
+      - "5432:5432"               # maps container port to host
+    volumes:
+      - ./init_tables.sql:/docker-entrypoint-initdb.d/init_tables.sql
+      - pgdata:/var/lib/postgresql/data  
+
+volumes:
+  pgdata:
